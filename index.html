@@ -1,0 +1,1550 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MESSMETER – Smart Mess Management System</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+  <!-- ===================================================================== -->
+  <!-- LANDING PAGE -->
+  <!-- ===================================================================== -->
+  <div id="landing-page">
+    <header class="landing-nav">
+      <div class="landing-nav-inner">
+        <a class="brand-lockup" href="#top">
+          <div class="brand-mark">🍽️</div>
+          <div>
+            <div class="brand-name">MESS<span>METER</span></div>
+            <div class="brand-sub">Smart Mess Management System</div>
+          </div>
+        </a>
+
+        <nav class="landing-links">
+          <a href="#features">Platform Features</a>
+          <a href="#live-menu">Today's Menu</a>
+          <a href="#portals">Access Portals</a>
+        </nav>
+
+        <div class="landing-actions">
+          <button id="landing-theme-toggle" class="icon-btn" title="Toggle Dark/Light Mode" aria-label="Toggle Dark or Light Mode">🌙</button>
+          <button class="btn btn-outline btn-sm" onclick="auth.openAuthModal('student')">Student Portal</button>
+          <button class="btn btn-primary btn-sm" onclick="auth.openAuthModal('admin')">Admin Console</button>
+        </div>
+      </div>
+    </header>
+
+    <main id="top">
+      <!-- Hero Section -->
+      <section class="landing-hero">
+        <div>
+          <div class="hero-pill">
+            <span>🌱</span> Zero-Waste Campus Dining • Real-Time Kitchen Intelligence
+          </div>
+          <h1 class="hero-title">
+            Smart Mess Operations.<br>
+            <span class="accent">Zero Blind Cooking.</span>
+          </h1>
+          <p class="hero-subtitle">
+            MESSMETER transforms college hostel messes with 6-hour advance meal opt-outs, instant student rebates,
+            automated raw ingredient scaling, live food inventory &amp; waste analytics, and direct complaint resolution.
+          </p>
+
+          <div class="hero-cta-row">
+            <button class="btn btn-primary btn-lg" onclick="auth.openAuthModal('student')">
+              <span>🎓</span> Enter Student Portal
+            </button>
+            <button class="btn btn-charcoal btn-lg" onclick="auth.openAuthModal('admin')">
+              <span>🛡️</span> Open Admin Console
+            </button>
+            <button class="btn btn-outline btn-lg btn-run-hackathon-demo">
+              <span>⚡</span> Run Hackathon Demo
+            </button>
+          </div>
+
+          <div id="landing-stats-strip" class="hero-stats-strip">
+            <div class="hero-stat-box">
+              <div class="hero-stat-val orange">--</div>
+              <div class="hero-stat-lbl">Waste Prevented</div>
+            </div>
+            <div class="hero-stat-box">
+              <div class="hero-stat-val">--</div>
+              <div class="hero-stat-lbl">Satisfaction</div>
+            </div>
+            <div class="hero-stat-box">
+              <div class="hero-stat-val">--</div>
+              <div class="hero-stat-lbl">Meals Rescued</div>
+            </div>
+            <div class="hero-stat-box">
+              <div class="hero-stat-val">--</div>
+              <div class="hero-stat-lbl">Active Students</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="hero-image-frame">
+            <img src="images/hero-thali.jpg" alt="MESSMETER Balanced Hostel Meal Thali">
+            <div class="hero-floating-badge">₹30 Instant Skip Rebate</div>
+            <div class="hero-floating-card">
+              <div>
+                <div style="font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.06em; color: #fb923c; font-weight: 800;">
+                  Live Kitchen Sync
+                </div>
+                <div style="font-weight: 700; font-size: 0.96rem;">
+                  6-Hour Advance Headcount Locking
+                </div>
+                <div style="font-size: 0.78rem; color: #d6d3d1;">
+                  Automatically scales rice, dal, veggies &amp; atta before cooking starts
+                </div>
+              </div>
+              <div style="text-align: right; flex-shrink: 0;">
+                <div style="font-size: 1.35rem; font-weight: 800; color: #10b981;">-70%</div>
+                <div style="font-size: 0.7rem; color: #d6d3d1;">Daily Waste</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Features Grid -->
+      <section id="features" class="landing-section">
+        <div class="section-kicker">End-to-End Platform</div>
+        <h2 class="section-heading-lg">Built for Students, Chefs &amp; Hostel Administrators</h2>
+        <p class="section-lead">
+          Every action on the student side updates kitchen prep quantities, inventory stock, and environmental KPIs in real time.
+        </p>
+
+        <div class="features-grid">
+          <div class="feature-card">
+            <div class="feature-icon-box">⏱️</div>
+            <h3>6-Hour Cutoff &amp; ₹30 Rebate</h3>
+            <p>Students skip upcoming meals up to 6 hours prior to service, earning ₹30 mess bill credit while locking accurate kitchen headcounts.</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon-box">⚖️</div>
+            <h3>Automated Ingredient Scaling</h3>
+            <p>Converts predicted diner counts into exact raw weights of Basmati rice, dal, vegetables, atta, oil, and spices with a 5% safety cushion.</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon-box">📦</div>
+            <h3>Smart Inventory &amp; Stock Alerts</h3>
+            <p>Tracks pantry quantities, flags low-stock thresholds automatically, logs ingredient usage per meal shift, and prevents last-minute shortages.</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon-box">🛡️</div>
+            <h3>Anti-Fraud QR Turnstile Pass</h3>
+            <p>Dynamic QR meal passes with instant counter verification and audio alerts prevent double-dipping after claiming a skip rebate.</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon-box">♻️</div>
+            <h3>Food Waste Insights &amp; NGO Beacon</h3>
+            <p>Logs post-service surplus, ranks frequently wasted items, suggests menu improvements, and dispatches NGO rescue alerts above 15 kg.</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon-box">⭐</div>
+            <h3>360° Ratings &amp; Complaint Desk</h3>
+            <p>Multi-dimensional meal quality ratings (taste, hygiene, temperature, portion) paired with a tracked complaint resolution workflow.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Live Today's Menu Strip -->
+      <section id="live-menu" class="landing-section">
+        <div class="section-header">
+          <div>
+            <div class="section-kicker">Live Kitchen Schedule</div>
+            <h2 class="section-heading-lg" style="margin-bottom: 0;">Today's Mess Menu</h2>
+          </div>
+          <button class="btn btn-outline btn-sm" onclick="auth.openAuthModal('student')">
+            View Full Weekly Menu →
+          </button>
+        </div>
+        <div id="landing-today-menu" class="landing-menu-preview-grid"></div>
+      </section>
+
+      <!-- Role Split Cards -->
+      <section id="portals" class="landing-section">
+        <div class="section-kicker">Role-Separated Access</div>
+        <h2 class="section-heading-lg">Choose Your Workspace</h2>
+        <p class="section-lead">Separate portals for resident students and mess management administrators with persistent backend storage.</p>
+
+        <div class="role-split-grid">
+          <div class="role-card student-role">
+            <div>
+              <span class="pill pill-orange" style="margin-bottom: 0.85rem;">🎓 Student Portal</span>
+              <h3 style="font-size: 1.45rem; margin-bottom: 0.6rem;">Resident Hosteller Experience</h3>
+              <p style="color: var(--text-muted); margin-bottom: 1.1rem;">
+                Browse daily &amp; weekly menus, skip meals ahead of cutoff for rebates, rate dishes, vote in Sunday polls, and track complaints.
+              </p>
+              <ul class="role-checklist">
+                <li>✅ Today's &amp; 7-Day Categorized Mess Menu</li>
+                <li>✅ 1–5 Star Meal Quality Ratings &amp; Feedback History</li>
+                <li>✅ Digital QR Meal Pass &amp; Rebate Credit Wallet</li>
+                <li>✅ Direct Complaint Submission &amp; Resolution Tracking</li>
+              </ul>
+            </div>
+            <button class="btn btn-primary btn-lg" onclick="auth.openAuthModal('student')">
+              Sign In as Student →
+            </button>
+          </div>
+
+          <div class="role-card admin-role">
+            <div>
+              <span class="pill" style="background: rgba(255,107,44,0.2); color: #ff9a6c; margin-bottom: 0.85rem;">👨‍🍳 Admin &amp; Supervisor Console</span>
+              <h3 style="font-size: 1.45rem; margin-bottom: 0.6rem; color: #ffffff;">Complete Mess Command Center</h3>
+              <p style="margin-bottom: 1.1rem;">
+                Manage daily &amp; weekly menus, monitor ingredient inventory, run headcount scaling &amp; turnstile scans, resolve complaints, and view analytics.
+              </p>
+              <ul class="role-checklist">
+                <li>✅ Smart Menu CRUD (Add, Edit, Delete, Publish)</li>
+                <li>✅ Food Inventory Stock &amp; Low-Stock Alerts</li>
+                <li>✅ Waste Tracker, Suggestions &amp; NGO Rescue Beacon</li>
+                <li>✅ Interactive Weekly &amp; Monthly Analytics Reports</li>
+              </ul>
+            </div>
+            <button class="btn btn-primary btn-lg" onclick="auth.openAuthModal('admin')">
+              Sign In as Administrator →
+            </button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div><strong>MESSMETER</strong> • Smart Mess Management System</div>
+      <div style="font-size: 0.78rem; margin-top: 0.25rem;">
+        College Hostel Food Waste Reduction, Inventory Control &amp; Student Satisfaction Platform
+      </div>
+    </footer>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- DASHBOARD APP SHELL -->
+  <!-- ===================================================================== -->
+  <div id="app-shell" class="app-shell hidden">
+    <div id="sidebar-backdrop" class="sidebar-backdrop"></div>
+
+    <!-- Left Sidebar -->
+    <aside id="app-sidebar" class="sidebar">
+      <div>
+        <div class="sidebar-header">
+          <div class="brand-lockup" onclick="app.showLandingPage()" title="Return to Landing Page">
+            <div class="brand-mark" style="width: 36px; height: 36px; font-size: 1.15rem;">🍽️</div>
+            <div>
+              <div class="brand-name" style="color: #ffffff; font-size: 1.12rem;">MESS<span>METER</span></div>
+              <div class="brand-sub" style="color: #a8a29e;">Smart Mess OS</div>
+            </div>
+          </div>
+          <button id="sidebar-close-btn" class="icon-btn mobile-menu-btn" style="background: transparent; color: #ffffff; border-color: rgba(255,255,255,0.2);">✕</button>
+        </div>
+
+        <div id="sidebar-role-badge" class="sidebar-role-pill"></div>
+
+        <nav id="sidebar-nav-items" class="sidebar-nav"></nav>
+      </div>
+
+      <div class="sidebar-footer">
+        <button id="btn-switch-role" class="btn btn-sm" style="background: rgba(255,255,255,0.08); color: #faf5f0; border: 1px solid rgba(255,255,255,0.12); width: 100%;">
+          🔄 Switch Portal Role
+        </button>
+        <button id="btn-logout-role" class="btn btn-sm" style="background: transparent; color: #a8a29e; border: 1px solid rgba(255,255,255,0.08); width: 100%;">
+          ← Back to Home
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="workspace">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button id="mobile-menu-btn" class="icon-btn mobile-menu-btn" aria-label="Open menu">☰</button>
+          <div>
+            <div id="topbar-view-title" class="font-display" style="font-size: 1.05rem; font-weight: 800;">Dashboard</div>
+            <div id="topbar-view-subtitle" style="font-size: 0.75rem; color: var(--text-muted);">MESSMETER Live Workspace</div>
+          </div>
+        </div>
+
+        <div class="topbar-controls">
+          <!-- Simulated Time Clock -->
+          <div class="sim-clock-pill">
+            <span class="live-dot"></span>
+            <span id="sim-clock-text">Tuesday, 12:00 PM</span>
+            <button id="btn-open-sim-modal" class="btn btn-outline btn-sm" style="padding: 0.22rem 0.55rem; font-size: 0.74rem;">
+              ⏱️ Time Machine
+            </button>
+          </div>
+
+          <!-- 1-Click Hackathon Demo -->
+          <button class="btn btn-primary btn-sm btn-run-hackathon-demo" title="Run Official 15-Student Opt-Out Demo">
+            <span>⚡</span> Run Demo
+          </button>
+
+          <!-- Student Profile Switcher (visible in Student Role) -->
+          <div id="global-student-select-wrap">
+            <select id="global-student-select" class="form-select" style="padding: 0.35rem 0.7rem; font-size: 0.82rem; font-weight: 600;" title="Switch Active Student"></select>
+          </div>
+
+          <!-- Notifications Bell -->
+          <div style="position: relative;">
+            <button id="btn-notif-toggle" class="icon-btn" title="Notifications & Announcements">
+              🔔
+              <span id="notif-badge" class="nav-badge" style="position: absolute; top: -4px; right: -4px; display: none;">0</span>
+            </button>
+            <div id="notif-dropdown" class="notif-dropdown hidden"></div>
+          </div>
+
+          <!-- Dark / Light Mode Toggle -->
+          <button id="btn-theme-toggle" class="icon-btn" title="Toggle Dark/Light Mode">🌙</button>
+
+          <!-- Reset DB -->
+          <button id="btn-reset-db" class="icon-btn" title="Reset Demo Database" style="color: var(--danger);">🔄</button>
+        </div>
+      </header>
+
+      <main class="workspace-content">
+        <!-- =============================================================== -->
+        <!-- STUDENT PANEL 1: OVERVIEW -->
+        <!-- =============================================================== -->
+        <section id="panel-student-overview" class="view-panel">
+          <div class="demo-banner">
+            <div>
+              <h3 style="font-size: 1.1rem; margin-bottom: 0.25rem;">⚡ Hackathon Live Scenario: Tuesday Lauki Kofta Dinner</h3>
+              <p>
+                Skip upcoming meals at least <strong>6 hours before shift start</strong> to credit ₹30 to your mess wallet and reduce kitchen waste.
+              </p>
+            </div>
+            <button class="btn btn-primary btn-run-hackathon-demo">⚡ Simulate 15 Students Opting Out</button>
+          </div>
+
+          <!-- Student Satisfaction & Overview KPIs -->
+          <div id="student-overview-kpis" class="kpi-grid"></div>
+
+          <!-- Announcements & Notifications Strip -->
+          <div id="student-announcements-banner" class="card"></div>
+
+          <div class="layout-two-col">
+            <div>
+              <div class="section-header">
+                <div>
+                  <div class="section-title">🍽️ Today's Mess Menu</div>
+                  <div id="student-today-subtitle" style="font-size: 0.85rem; color: var(--text-muted);"></div>
+                </div>
+                <button class="btn btn-outline btn-sm" onclick="app.navigateToPanel('student-menu')">
+                  Browse Weekly Menu →
+                </button>
+              </div>
+              <div id="student-today-meals-grid" class="meals-grid"></div>
+            </div>
+
+            <div>
+              <div class="card">
+                <div class="card-header">
+                  <div class="card-title">📱 Digital Student Meal Pass</div>
+                  <button class="btn btn-ghost btn-sm" onclick="app.navigateToPanel('student-pass')">Expand</button>
+                </div>
+                <div id="student-pass-container"></div>
+              </div>
+
+              <div id="student-wallet-display"></div>
+
+              <div class="card">
+                <div class="card-header">
+                  <div class="card-title">⭐ Quick Meal Satisfaction</div>
+                  <button class="btn btn-outline btn-sm" onclick="app.navigateToPanel('student-feedback')">Rate Meal</button>
+                </div>
+                <div id="student-satisfaction-mini"></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- =============================================================== -->
+        <!-- STUDENT PANEL 2: WEEKLY MENU & POLL -->
+        <!-- =============================================================== -->
+        <section id="panel-student-menu" class="view-panel">
+          <div class="section-header">
+            <div>
+              <div class="section-title">📅 Weekly Mess Menu &amp; Advance Opt-Out</div>
+              <div style="font-size: 0.86rem; color: var(--text-muted);">
+                Filter by day or meal category (Breakfast, Lunch, Evening Snack, Dinner). Updated live by Mess Admin.
+              </div>
+            </div>
+          </div>
+
+          <div class="card" style="padding: 1rem;">
+            <div style="display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; align-items: center;">
+              <div id="menu-day-pills" class="day-selector-bar" style="margin-bottom: 0;"></div>
+              <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
+                <select id="student-shift-filter" class="form-select" style="width: auto;">
+                  <option value="all">All Categories</option>
+                  <option value="breakfast">Breakfast</option>
+                  <option value="lunch">Lunch</option>
+                  <option value="snack">Evening Snack</option>
+                  <option value="dinner">Dinner</option>
+                </select>
+                <input id="student-menu-search" type="search" class="form-input" style="width: 200px;" placeholder="Search dishes...">
+              </div>
+            </div>
+          </div>
+
+          <div id="meals-grid-container" class="meals-grid"></div>
+
+          <div style="margin-top: 1.5rem;">
+            <div id="sunday-poll-container"></div>
+          </div>
+        </section>
+
+        <!-- =============================================================== -->
+        <!-- STUDENT PANEL 3: RATINGS & PREVIOUS FEEDBACK HISTORY -->
+        <!-- =============================================================== -->
+        <section id="panel-student-feedback" class="view-panel">
+          <div class="section-header">
+            <div>
+              <div class="section-title">⭐ Meal Ratings &amp; Feedback History</div>
+              <div style="font-size: 0.86rem; color: var(--text-muted);">
+                Rate food taste, hygiene, temperature, and portion size on a 1–5 star scale.
+              </div>
+            </div>
+          </div>
+
+          <div class="layout-two-col">
+            <div class="card">
+              <div class="card-header">
+                <div class="card-title">📝 Submit Dish &amp; Food Quality Rating</div>
+              </div>
+              <form id="dish-rating-form">
+                <div style="display: grid; grid-template-columns: 2fr 1fr; gap: 0.75rem; margin-bottom: 0.85rem;">
+                  <div class="form-group">
+                    <label class="form-label">Select Dish</label>
+                    <select id="rating-dish-select" class="form-select" required></select>
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label">Meal Shift</label>
+                    <select id="rating-shift-select" class="form-select">
+                      <option value="breakfast">Breakfast</option>
+                      <option value="lunch">Lunch</option>
+                      <option value="snack">Evening Snack</option>
+                      <option value="dinner" selected>Dinner</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="form-group" style="margin-bottom: 0.85rem;">
+                  <label class="form-label">Overall Rating (1–5 Stars)</label>
+                  <div class="stars-selector">
+                    <span class="star-icon filled" data-value="1">★</span>
+                    <span class="star-icon filled" data-value="2">★</span>
+                    <span class="star-icon filled" data-value="3">★</span>
+                    <span class="star-icon filled" data-value="4">★</span>
+                    <span class="star-icon filled" data-value="5">★</span>
+                  </div>
+                </div>
+
+                <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.75rem; margin-bottom: 0.85rem;">
+                  <div class="form-group">
+                    <label class="form-label">Taste (1–5)</label>
+                    <input id="qb-taste" type="number" min="1" max="5" value="5" class="form-input">
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label">Hygiene (1–5)</label>
+                    <input id="qb-hygiene" type="number" min="1" max="5" value="5" class="form-input">
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label">Serving Temp (1–5)</label>
+                    <input id="qb-temp" type="number" min="1" max="5" value="4" class="form-input">
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label">Portion Size (1–5)</label>
+                    <input id="qb-portion" type="number" min="1" max="5" value="5" class="form-input">
+                  </div>
+                </div>
+
+                <div class="form-group" style="margin-bottom: 0.85rem;">
+                  <label class="form-label">Feedback Tag</label>
+                  <div class="tags-chips">
+                    <span class="tag-chip active" data-tag="Delicious">Delicious</span>
+                    <span class="tag-chip" data-tag="Fresh & Hot">Fresh &amp; Hot</span>
+                    <span class="tag-chip" data-tag="High Protein">High Protein</span>
+                    <span class="tag-chip" data-tag="Too Oily">Too Oily</span>
+                    <span class="tag-chip" data-tag="Too Salty">Too Salty</span>
+                    <span class="tag-chip" data-tag="Under-cooked">Under-cooked</span>
+                  </div>
+                </div>
+
+                <div class="form-group" style="margin-bottom: 1rem;">
+                  <label class="form-label">Your Review Comments</label>
+                  <textarea id="rating-comment-input" class="feedback-textarea" placeholder="Share taste, freshness, hygiene, or portion feedback..." required></textarea>
+                </div>
+
+                <button type="submit" class="btn btn-primary" style="width: 100%;">Submit Meal Review</button>
+              </form>
+            </div>
+
+            <div>
+              <div class="card">
+                <div class="card-header">
+                  <div class="card-title">🗂️ My Previous Feedback History</div>
+                  <span id="my-feedback-count" class="pill pill-orange">0 Reviews</span>
+                </div>
+                <div id="my-feedback-history" style="max-height: 300px; overflow-y: auto;"></div>
+              </div>
+
+              <div class="card">
+                <div class="card-header">
+                  <div class="card-title">💬 Recent Campus Reviews</div>
+                </div>
+                <div id="community-reviews-feed" style="max-height: 280px; overflow-y: auto;"></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- =============================================================== -->
+        <!-- STUDENT PANEL 4: COMPLAINTS -->
+        <!-- =============================================================== -->
+        <section id="panel-student-complaints" class="view-panel">
+          <div class="section-header">
+            <div>
+              <div class="section-title">📣 Mess Complaints &amp; Issue Resolution</div>
+              <div style="font-size: 0.86rem; color: var(--text-muted);">
+                Report food quality, hygiene, menu, or quantity issues directly to mess administrators and track resolutions.
+              </div>
+            </div>
+          </div>
+
+          <div class="layout-two-col">
+            <div class="card">
+              <div class="card-header">
+                <div class="card-title">🛠️ Submit a Mess Complaint</div>
+              </div>
+              <form id="student-complaint-form">
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; margin-bottom: 0.85rem;">
+                  <div class="form-group">
+                    <label class="form-label">Category</label>
+                    <select id="cmp-category" class="form-select" required>
+                      <option value="Food Quality">Food Quality</option>
+                      <option value="Hygiene">Hygiene</option>
+                      <option value="Menu Issues">Menu Issues</option>
+                      <option value="Food Quantity">Food Quantity</option>
+                      <option value="Other">Other</option>
+                    </select>
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label">Priority</label>
+                    <select id="cmp-priority" class="form-select" required>
+                      <option value="Low">Low</option>
+                      <option value="Medium" selected>Medium</option>
+                      <option value="High">High</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div style="display: grid; grid-template-columns: 1fr 2fr; gap: 0.75rem; margin-bottom: 0.85rem;">
+                  <div class="form-group">
+                    <label class="form-label">Related Meal Shift</label>
+                    <select id="cmp-shift" class="form-select">
+                      <option value="breakfast">Breakfast</option>
+                      <option value="lunch">Lunch</option>
+                      <option value="snack">Evening Snack</option>
+                      <option value="dinner" selected>Dinner</option>
+                    </select>
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label">Subject</label>
+                    <input id="cmp-subject" type="text" class="form-input" placeholder="Short summary of the issue" required minlength="4">
+                  </div>
+                </div>
+
+                <div class="form-group" style="margin-bottom: 1rem;">
+                  <label class="form-label">Detailed Description</label>
+                  <textarea id="cmp-description" class="feedback-textarea" placeholder="Describe the issue clearly (counter, dish, time, or suggestion)..." required minlength="10"></textarea>
+                </div>
+
+                <button type="submit" class="btn btn-primary" style="width: 100%;">Submit Complaint Ticket</button>
+              </form>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <div class="card-title">📋 My Submitted Complaints &amp; Status</div>
+                <span id="student-complaints-count" class="pill pill-neutral">0 Tickets</span>
+              </div>
+              <div id="student-complaints-list"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- =============================================================== -->
+        <!-- STUDENT PANEL 5: DIGITAL PASS & WALLET -->
+        <!-- =============================================================== -->
+        <section id="panel-student-pass" class="view-panel">
+          <div class="section-header">
+            <div>
+              <div class="section-title">🪪 Digital Meal Pass &amp; Rebate Wallet</div>
+              <div style="font-size: 0.86rem; color: var(--text-muted);">
+                Your verified cafeteria QR pass and monthly opt-out rebate credits.
+              </div>
+            </div>
+          </div>
+
+          <div class="layout-equal-col">
+            <div class="card">
+              <div class="card-header">
+                <div class="card-title">📱 Active Turnstile Pass</div>
+              </div>
+              <div id="student-pass-full"></div>
+            </div>
+
+            <div>
+              <div id="student-wallet-full"></div>
+              <div class="card">
+                <div class="card-header">
+                  <div class="card-title">🚫 My Active Meal Opt-Outs</div>
+                </div>
+                <div id="student-optouts-history"></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- =============================================================== -->
+        <!-- ADMIN PANEL 1: OVERVIEW -->
+        <!-- =============================================================== -->
+        <section id="panel-admin-overview" class="view-panel">
+          <div class="section-header">
+            <div>
+              <div class="section-title">🏛️ Administrator Command Dashboard</div>
+              <div style="font-size: 0.86rem; color: var(--text-muted);">
+                Real-time hostel mess overview: enrolled students, satisfaction, inventory alerts, complaints, and waste savings.
+              </div>
+            </div>
+            <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
+              <button class="btn btn-outline btn-sm" onclick="app.navigateToPanel('admin-menu')">+ Manage Menu</button>
+              <button class="btn btn-outline btn-sm" onclick="app.navigateToPanel('admin-inventory')">📦 Check Inventory</button>
+              <button class="btn btn-primary btn-sm" onclick="app.navigateToPanel('admin-complaints')">📣 Resolve Complaints</button>
+            </div>
+          </div>
+
+          <div id="admin-overview-kpis" class="kpi-grid"></div>
+
+          <div id="admin-lowstock-alert-banner" class="hidden"></div>
+
+          <div class="charts-grid" style="margin-bottom: 1.35rem;">
+            <div class="chart-card">
+              <div class="chart-wrapper">
+                <canvas id="admin-overview-waste-chart"></canvas>
+              </div>
+            </div>
+            <div class="chart-card">
+              <div class="chart-wrapper">
+                <canvas id="admin-overview-ratings-chart"></canvas>
+              </div>
+            </div>
+          </div>
+
+          <div class="layout-equal-col">
+            <div class="card">
+              <div class="card-header">
+                <div class="card-title">🔥 Open Complaints Requiring Action</div>
+                <button class="btn btn-ghost btn-sm" onclick="app.navigateToPanel('admin-complaints')">View All</button>
+              </div>
+              <div id="admin-overview-complaints"></div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <div class="card-title">📢 Active Announcements</div>
+                <button class="btn btn-ghost btn-sm" onclick="app.navigateToPanel('admin-complaints')">Manage</button>
+              </div>
+              <div id="admin-overview-announcements"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- =============================================================== -->
+        <!-- ADMIN PANEL 2: SMART MENU MANAGEMENT -->
+        <!-- =============================================================== -->
+        <section id="panel-admin-menu" class="view-panel">
+          <div class="section-header">
+            <div>
+              <div class="section-title">📋 Smart Menu Management</div>
+              <div style="font-size: 0.86rem; color: var(--text-muted);">
+                Add, edit, or delete daily &amp; weekly meals across Breakfast, Lunch, Evening Snack, and Dinner. Updates reflect immediately for students.
+              </div>
+            </div>
+            <button id="btn-open-add-menu" class="btn btn-primary">+ Add New Meal Item</button>
+          </div>
+
+          <div class="card" style="padding: 1rem;">
+            <div style="display: flex; gap: 0.75rem; flex-wrap: wrap; align-items: center;">
+              <select id="admin-menu-day-filter" class="form-select" style="width: auto;">
+                <option value="all">All Days (Weekly)</option>
+                <option value="Monday">Monday</option>
+                <option value="Tuesday">Tuesday</option>
+                <option value="Wednesday">Wednesday</option>
+                <option value="Thursday">Thursday</option>
+                <option value="Friday">Friday</option>
+                <option value="Saturday">Saturday</option>
+                <option value="Sunday">Sunday</option>
+              </select>
+              <select id="admin-menu-shift-filter" class="form-select" style="width: auto;">
+                <option value="all">All Meal Shifts</option>
+                <option value="breakfast">Breakfast</option>
+                <option value="lunch">Lunch</option>
+                <option value="snack">Evening Snack</option>
+                <option value="dinner">Dinner</option>
+              </select>
+              <input id="admin-menu-search" type="search" class="form-input" style="width: 240px;" placeholder="Filter by dish name...">
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="data-table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Day &amp; Shift</th>
+                    <th>Dish &amp; Accompaniments</th>
+                    <th>Nutrition / Tags</th>
+                    <th>Per-Student Scaling</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="admin-menu-table-body"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- =============================================================== -->
+        <!-- ADMIN PANEL 3: FOOD INVENTORY MANAGEMENT -->
+        <!-- =============================================================== -->
+        <section id="panel-admin-inventory" class="view-panel">
+          <div class="section-header">
+            <div>
+              <div class="section-title">📦 Food Inventory &amp; Stock Control</div>
+              <div style="font-size: 0.86rem; color: var(--text-muted);">
+                Monitor raw ingredients, track kitchen usage, trigger low-stock alerts, and deduct scaled quantities per meal shift.
+              </div>
+            </div>
+            <div style="display: flex; gap: 0.6rem; flex-wrap: wrap;">
+              <button id="btn-deduct-current-meal" class="btn btn-outline">⚖️ Deduct Current Meal Scaled Usage</button>
+              <button id="btn-open-add-inventory" class="btn btn-primary">+ Add Ingredient</button>
+            </div>
+          </div>
+
+          <div id="inventory-kpis" class="kpi-grid"></div>
+          <div id="inventory-low-alerts-card"></div>
+
+          <div class="layout-two-col">
+            <div class="card">
+              <div class="card-header">
+                <div class="card-title">🥫 Available Ingredients Stock</div>
+                <input id="inventory-search" type="search" class="form-input" style="width: 210px;" placeholder="Search ingredients...">
+              </div>
+              <div class="data-table-wrap">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Ingredient</th>
+                      <th>Available Qty</th>
+                      <th>Min Threshold</th>
+                      <th>Status</th>
+                      <th>Quick Adjust</th>
+                      <th>Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody id="inventory-table-body"></tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <div class="card-title">🧾 Ingredient Usage &amp; Restock Log</div>
+              </div>
+              <div id="inventory-usage-log" style="max-height: 460px; overflow-y: auto;"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- =============================================================== -->
+        <!-- ADMIN PANEL 4: OPERATIONS & TURNSTILE (PRESERVED SUPERVISOR) -->
+        <!-- =============================================================== -->
+        <section id="panel-admin-operations" class="view-panel">
+          <div class="section-header">
+            <div>
+              <div class="section-title">👨‍🍳 Kitchen Operations, Scaling &amp; Turnstile</div>
+              <div style="font-size: 0.86rem; color: var(--text-muted);">
+                Predict headcounts, scale raw ingredients, verify cafeteria QR passes, and dispatch surplus food rescue beacons.
+              </div>
+            </div>
+
+            <div style="display: flex; gap: 0.5rem; align-items: center; flex-wrap: wrap;">
+              <select id="sup-day-select" class="form-select" style="width: auto; font-weight: 700;">
+                <option value="Monday">Monday</option>
+                <option value="Tuesday">Tuesday</option>
+                <option value="Wednesday">Wednesday</option>
+                <option value="Thursday">Thursday</option>
+                <option value="Friday">Friday</option>
+                <option value="Saturday">Saturday</option>
+                <option value="Sunday">Sunday</option>
+              </select>
+              <select id="sup-shift-select" class="form-select" style="width: auto; font-weight: 700;">
+                <option value="breakfast">Breakfast (07:30 - 09:30)</option>
+                <option value="lunch">Lunch (12:30 - 14:30)</option>
+                <option value="snack">Evening Snack (17:00 - 18:00)</option>
+                <option value="dinner">Dinner (19:30 - 21:30)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title">🎯 Live Headcount Predictor &amp; Attendance Outlook</div>
+              <span class="pill pill-orange">6-Hour Advance Locked Data</span>
+            </div>
+            <div id="headcount-summary-container"></div>
+          </div>
+
+          <div class="layout-two-col">
+            <div>
+              <div class="card">
+                <div class="card-header">
+                  <div>
+                    <div class="card-title">⚖️ Kitchen Raw Material Scaling Calculator</div>
+                    <div style="font-size: 0.78rem; color: var(--text-muted); margin-top: 0.2rem;">
+                      Formula: <code>(TotalEnrolled - AdvanceOptOuts) × Portion × 1.05</code>
+                    </div>
+                  </div>
+                </div>
+                <div class="data-table-wrap">
+                  <table class="data-table">
+                    <thead>
+                      <tr>
+                        <th>Raw Ingredient</th>
+                        <th>100% Blind Prep</th>
+                        <th>MessMeter Scaled</th>
+                        <th>Saved</th>
+                        <th>Cost Averted</th>
+                      </tr>
+                    </thead>
+                    <tbody id="scaling-table-body"></tbody>
+                  </table>
+                </div>
+              </div>
+
+              <div class="card">
+                <div class="card-header">
+                  <div class="card-title">📋 Advance Opt-Out Roster</div>
+                  <span class="pill pill-neutral">Verified Skips</span>
+                </div>
+                <div id="optout-roster-list" style="max-height: 270px; overflow-y: auto;"></div>
+              </div>
+            </div>
+
+            <div>
+              <!-- Cafeteria Turnstile Pass Scanner -->
+              <div class="scanner-card">
+                <div style="display: flex; justify-content: space-between; align-items: center;">
+                  <div style="font-size: 1.08rem; font-weight: 800;">🛡️ Cafeteria Turnstile Scanner</div>
+                  <span class="pill" style="background: rgba(255,255,255,0.12); color: #faf5f0;">Anti-Fraud Check</span>
+                </div>
+                <div style="font-size: 0.8rem; color: #a8a29e; margin-top: 0.25rem;">
+                  Prevents opted-out students who received ₹30 rebates from dining at the counter.
+                </div>
+
+                <div id="turnstile-display-area" class="scanner-display">
+                  <div style="font-size: 2rem; opacity: 0.5;">📷</div>
+                  <div style="font-size: 0.95rem; font-weight: 700; color: #d6d3d1;">READY TO SCAN PASS</div>
+                  <div style="font-size: 0.75rem; color: #a8a29e;">Scan QR or lookup student roll number</div>
+                </div>
+
+                <form id="turnstile-scanner-form">
+                  <div class="form-group" style="margin-bottom: 0.6rem;">
+                    <label class="form-label" style="color: #d6d3d1;">Quick Select Resident</label>
+                    <select id="scanner-quick-student" class="form-select" style="background: #12100e; color: #ffffff; border-color: #44403c;">
+                      <option value="">-- Choose student to test scan --</option>
+                    </select>
+                  </div>
+                  <div class="scanner-input-row">
+                    <input id="scanner-roll-input" type="text" class="scanner-input" placeholder="Roll No (e.g. 2024CS101)" required>
+                    <button type="submit" class="btn btn-primary">🔍 Verify</button>
+                  </div>
+                </form>
+              </div>
+
+              <!-- NGO Rescue Beacon -->
+              <div id="ngo-beacon-monitor"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- =============================================================== -->
+        <!-- ADMIN PANEL 5: FOOD WASTE MANAGEMENT -->
+        <!-- =============================================================== -->
+        <section id="panel-admin-waste" class="view-panel">
+          <div class="section-header">
+            <div>
+              <div class="section-title">♻️ Food Waste Tracking &amp; Reduction Insights</div>
+              <div style="font-size: 0.86rem; color: var(--text-muted);">
+                Record daily food waste, identify frequently wasted food items, and apply data-driven waste reduction suggestions.
+              </div>
+            </div>
+          </div>
+
+          <div id="waste-stats-kpis" class="kpi-grid"></div>
+
+          <div class="layout-two-col">
+            <div class="card">
+              <div class="card-header">
+                <div class="card-title">📝 Record Daily Food Waste</div>
+              </div>
+              <form id="food-waste-log-form">
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; margin-bottom: 0.75rem;">
+                  <div class="form-group">
+                    <label class="form-label">Service Date</label>
+                    <input type="date" name="date" class="form-input" value="2026-11-17" required>
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label">Meal Shift</label>
+                    <select name="shift" class="form-select">
+                      <option value="dinner">Dinner</option>
+                      <option value="lunch">Lunch</option>
+                      <option value="breakfast">Breakfast</option>
+                      <option value="snack">Evening Snack</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(115px, 1fr)); gap: 0.75rem; margin-bottom: 0.85rem;">
+                  <div class="form-group">
+                    <label class="form-label">Rice (kg)</label>
+                    <input type="number" step="0.1" min="0" name="riceKg" class="form-input" value="1.0" required>
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label">Dal (kg)</label>
+                    <input type="number" step="0.1" min="0" name="dalKg" class="form-input" value="0.8" required>
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label">Sabzi (kg)</label>
+                    <input type="number" step="0.1" min="0" name="sabziKg" class="form-input" value="1.2" required>
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label">Roti (kg)</label>
+                    <input type="number" step="0.1" min="0" name="rotiKg" class="form-input" value="0.5" required>
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label">Plate Waste (kg)</label>
+                    <input type="number" step="0.1" min="0" name="plateWasteKg" class="form-input" value="1.0">
+                  </div>
+                </div>
+
+                <div id="waste-preview-badge" style="background: var(--bg-alt); padding: 0.7rem 0.9rem; border-radius: var(--radius-md); font-size: 0.86rem; margin-bottom: 0.75rem; border: 1px solid var(--border);">
+                  Total Waste: <strong>4.5 kg</strong> • Financial Loss: <strong>₹293</strong>
+                </div>
+
+                <div id="waste-beacon-threshold-alert" style="display: none; background: var(--danger-light); border: 1px solid var(--danger); color: var(--danger-dark); padding: 0.75rem; border-radius: var(--radius-md); font-size: 0.85rem; margin-bottom: 0.75rem;"></div>
+
+                <div style="display: grid; grid-template-columns: 1fr 2fr; gap: 0.75rem; margin-bottom: 0.85rem;">
+                  <div class="form-group">
+                    <label class="form-label">Supervisor</label>
+                    <input type="text" name="supervisor" class="form-input" value="Rajesh K. (Chief Mess Officer)">
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label">Kitchen Notes</label>
+                    <input type="text" name="notes" class="form-input" placeholder="e.g. Heavy rain reduced walk-ins">
+                  </div>
+                </div>
+
+                <button type="submit" class="btn btn-primary" style="width: 100%;">💾 Commit Waste Log</button>
+              </form>
+            </div>
+
+            <div>
+              <div class="card">
+                <div class="card-header">
+                  <div class="card-title">🥘 Frequently Wasted Food Items</div>
+                </div>
+                <div id="frequently-wasted-list"></div>
+              </div>
+
+              <div class="card">
+                <div class="card-header">
+                  <div class="card-title">💡 Smart Waste Reduction Suggestions</div>
+                </div>
+                <div id="waste-suggestions-list"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title">📑 Recent Shift Waste Records</div>
+            </div>
+            <div class="data-table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Date</th>
+                    <th>Shift</th>
+                    <th>Total Waste</th>
+                    <th>Unserved</th>
+                    <th>Plate Scraps</th>
+                    <th>Cost Lost</th>
+                    <th>NGO Beacon</th>
+                  </tr>
+                </thead>
+                <tbody id="waste-logs-table-body"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- =============================================================== -->
+        <!-- ADMIN PANEL 6: FEEDBACK & ADVANCED ANALYTICS -->
+        <!-- =============================================================== -->
+        <section id="panel-admin-analytics" class="view-panel">
+          <div class="section-header">
+            <div>
+              <div class="section-title">📊 Feedback &amp; ZeroWaste Advanced Analytics</div>
+              <div style="font-size: 0.86rem; color: var(--text-muted);">
+                Meal ratings, student satisfaction, category sentiment, and weekly/monthly environmental performance.
+              </div>
+            </div>
+            <div style="display: flex; gap: 0.5rem; align-items: center; flex-wrap: wrap;">
+              <div style="display: inline-flex; border: 1px solid var(--border); border-radius: var(--radius-md); overflow: hidden;">
+                <button id="btn-period-daily" class="btn btn-sm btn-primary" style="border-radius: 0;">14-Day / Monthly</button>
+                <button id="btn-period-weekly" class="btn btn-sm btn-ghost" style="border: none; border-radius: 0;">Weekly Rollup</button>
+              </div>
+              <button id="btn-export-report" class="btn btn-outline btn-sm">📥 Export JSON Report</button>
+              <button onclick="window.print()" class="btn btn-charcoal btn-sm">🖨️ Print Summary</button>
+            </div>
+          </div>
+
+          <div id="analytics-kpi-grid" class="kpi-grid"></div>
+
+          <div class="layout-equal-col" style="margin-bottom: 1.35rem;">
+            <div class="card">
+              <div class="card-header">
+                <div class="card-title">🏆 Most Liked Dishes</div>
+              </div>
+              <div id="analytics-top-dishes"></div>
+            </div>
+            <div class="card">
+              <div class="card-header">
+                <div class="card-title">⚠️ Least Liked Dishes (Needs Attention)</div>
+              </div>
+              <div id="analytics-low-dishes"></div>
+            </div>
+          </div>
+
+          <div class="charts-grid">
+            <div class="chart-card">
+              <div class="chart-wrapper"><canvas id="chart-waste-trends"></canvas></div>
+            </div>
+            <div class="chart-card">
+              <div class="chart-wrapper"><canvas id="chart-waste-breakdown"></canvas></div>
+            </div>
+            <div class="chart-card">
+              <div class="chart-wrapper"><canvas id="chart-dish-ratings"></canvas></div>
+            </div>
+            <div class="chart-card">
+              <div class="chart-wrapper"><canvas id="chart-meal-shifts"></canvas></div>
+            </div>
+            <div class="chart-card">
+              <div class="chart-wrapper"><canvas id="chart-feedback-tags"></canvas></div>
+            </div>
+            <div class="chart-card">
+              <div class="chart-wrapper"><canvas id="chart-savings-growth"></canvas></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- =============================================================== -->
+        <!-- ADMIN PANEL 7: COMPLAINT MANAGEMENT & ANNOUNCEMENTS -->
+        <!-- =============================================================== -->
+        <section id="panel-admin-complaints" class="view-panel">
+          <div class="section-header">
+            <div>
+              <div class="section-title">🎧 Complaints &amp; Campus Announcements</div>
+              <div style="font-size: 0.86rem; color: var(--text-muted);">
+                Review student complaints, update resolution status, and broadcast mess announcements.
+              </div>
+            </div>
+          </div>
+
+          <div class="layout-two-col">
+            <div class="card">
+              <div class="card-header">
+                <div class="card-title">📬 Student Complaint Queue</div>
+                <div style="display: flex; gap: 0.45rem; flex-wrap: wrap;">
+                  <select id="admin-cmp-status-filter" class="form-select" style="width: auto;">
+                    <option value="all">All Statuses</option>
+                    <option value="Pending">Pending</option>
+                    <option value="In Progress">In Progress</option>
+                    <option value="Resolved">Resolved</option>
+                    <option value="Dismissed">Dismissed</option>
+                  </select>
+                  <select id="admin-cmp-cat-filter" class="form-select" style="width: auto;">
+                    <option value="all">All Categories</option>
+                    <option value="Food Quality">Food Quality</option>
+                    <option value="Hygiene">Hygiene</option>
+                    <option value="Menu Issues">Menu Issues</option>
+                    <option value="Food Quantity">Food Quantity</option>
+                    <option value="Other">Other</option>
+                  </select>
+                </div>
+              </div>
+              <div id="admin-complaints-list"></div>
+            </div>
+
+            <div>
+              <div class="card">
+                <div class="card-header">
+                  <div class="card-title">📢 Publish Mess Announcement</div>
+                </div>
+                <form id="admin-announcement-form">
+                  <div class="form-group" style="margin-bottom: 0.75rem;">
+                    <label class="form-label">Announcement Title</label>
+                    <input id="ann-title" type="text" class="form-input" placeholder="e.g. Sunday Special Feast Timing Update" required>
+                  </div>
+                  <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; margin-bottom: 0.75rem;">
+                    <div class="form-group">
+                      <label class="form-label">Type</label>
+                      <select id="ann-type" class="form-select">
+                        <option value="info">Info</option>
+                        <option value="special">Special Feast</option>
+                        <option value="warning">Important Notice</option>
+                        <option value="success">Hygiene / Milestone</option>
+                      </select>
+                    </div>
+                    <div class="form-group">
+                      <label class="form-label">Audience</label>
+                      <select id="ann-audience" class="form-select">
+                        <option value="all">Everyone</option>
+                        <option value="students">Students Only</option>
+                      </select>
+                    </div>
+                  </div>
+                  <div class="form-group" style="margin-bottom: 0.85rem;">
+                    <label class="form-label">Message</label>
+                    <textarea id="ann-message" class="feedback-textarea" placeholder="Write announcement details..." required></textarea>
+                  </div>
+                  <button type="submit" class="btn btn-primary" style="width: 100%;">Broadcast Announcement</button>
+                </form>
+              </div>
+
+              <div class="card">
+                <div class="card-header">
+                  <div class="card-title">📌 Published Announcements</div>
+                </div>
+                <div id="admin-announcements-list"></div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODALS -->
+  <!-- ===================================================================== -->
+
+  <!-- Auth Modal (Separate Student & Admin Login) -->
+  <div id="auth-modal" class="modal-overlay">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 style="font-size: 1.15rem;">🔐 Sign In to MESSMETER</h3>
+        <button class="modal-close-btn" onclick="auth.closeAuthModal()">✕</button>
+      </div>
+
+      <div class="auth-tabs">
+        <button id="auth-tab-student" class="auth-tab-btn active" onclick="auth.openAuthModal('student')">🎓 Student Portal</button>
+        <button id="auth-tab-admin" class="auth-tab-btn" onclick="auth.openAuthModal('admin')">🛡️ Admin Console</button>
+      </div>
+
+      <!-- Student Sign In / Create Account -->
+      <div id="auth-pane-student" class="auth-pane active">
+        <div class="auth-tabs" style="margin: 0 0 1rem;">
+          <button id="student-signin-option" type="button" class="auth-tab-btn active" onclick="auth.showStudentAuthView('signin')">Sign In</button>
+          <button id="student-register-option" type="button" class="auth-tab-btn" onclick="auth.showStudentAuthView('register')">Create Account</button>
+        </div>
+
+        <form id="student-login-form">
+          <div class="form-group" style="margin-bottom: 0.85rem;">
+            <label class="form-label">Email Address or Student Roll Number</label>
+            <input id="student-login-roll" type="text" class="form-input" placeholder="Email or e.g. 2024CS101" autocomplete="username" required>
+          </div>
+          <div class="form-group" style="margin-bottom: 0.85rem;">
+            <label class="form-label">Password <span style="color:var(--text-muted);font-weight:400;">(required for registered accounts)</span></label>
+            <input id="student-login-password" type="password" class="form-input" placeholder="Enter your password" autocomplete="current-password">
+          </div>
+          <div class="form-group" style="margin-bottom: 1rem;">
+            <label class="form-label">Or Quick Pick Enrolled Demo Student</label>
+            <select id="student-login-quick-select" class="form-select">
+              <option value="">-- Select Demo Student Profile --</option>
+            </select>
+          </div>
+          <div id="student-login-error" class="pill pill-red" style="display: none; margin-bottom: 0.85rem;"></div>
+          <button type="submit" class="btn btn-primary" style="width: 100%;">Sign In to Student Dashboard →</button>
+        </form>
+
+        <form id="student-register-form" style="display:none;">
+          <div class="form-group" style="margin-bottom: 0.75rem;">
+            <label class="form-label" for="student-register-name">Full Name</label>
+            <input id="student-register-name" type="text" class="form-input" placeholder="Enter your full name" autocomplete="name" required>
+          </div>
+          <div class="form-group" style="margin-bottom: 0.75rem;">
+            <label class="form-label" for="student-register-email">Email Address</label>
+            <input id="student-register-email" type="email" class="form-input" placeholder="you@example.com" autocomplete="email" required>
+          </div>
+          <div class="form-group" style="margin-bottom: 0.75rem;">
+            <label class="form-label" for="student-register-roll">Student Roll Number</label>
+            <input id="student-register-roll" type="text" class="form-input" placeholder="e.g. 2026CS101" required>
+          </div>
+          <div class="form-group" style="margin-bottom: 0.75rem;">
+            <label class="form-label" for="student-register-password">Password</label>
+            <input id="student-register-password" type="password" class="form-input" placeholder="At least 8 characters" minlength="8" autocomplete="new-password" required>
+          </div>
+          <div class="form-group" style="margin-bottom: 0.9rem;">
+            <label class="form-label" for="student-register-confirm">Confirm Password</label>
+            <input id="student-register-confirm" type="password" class="form-input" placeholder="Re-enter your password" minlength="8" autocomplete="new-password" required>
+          </div>
+          <div id="student-register-message" class="pill" style="display:none; margin-bottom:0.85rem;"></div>
+          <button type="submit" class="btn btn-primary" style="width:100%; margin-bottom:0.75rem;">Create Account</button>
+          <div style="text-align:center;font-size:0.82rem;color:var(--text-muted);">Already have an account? <a href="#" id="student-back-to-signin" style="color:var(--primary);font-weight:700;">Return to Sign In</a></div>
+        </form>
+      </div>
+
+      <!-- Admin Sign In / Create Account -->
+      <div id="auth-pane-admin" class="auth-pane">
+        <div class="auth-tabs" style="margin: 0 0 1rem;">
+          <button id="admin-signin-option" type="button" class="auth-tab-btn active" onclick="auth.showAdminAuthView('signin')">Sign In</button>
+          <button id="admin-register-option" type="button" class="auth-tab-btn" onclick="auth.showAdminAuthView('register')">Create Account</button>
+        </div>
+        <form id="admin-login-form">
+          <div class="form-group" style="margin-bottom: 0.85rem;">
+            <label class="form-label">Admin Username or Email</label>
+            <input id="admin-login-user" type="text" class="form-input" placeholder="admin@messmeter.edu" autocomplete="username">
+          </div>
+          <div class="form-group" style="margin-bottom: 1rem;">
+            <label class="form-label">Password</label>
+            <input id="admin-login-pass" type="password" class="form-input" placeholder="Enter administrator password" autocomplete="current-password">
+          </div>
+          <div id="admin-login-error" class="pill pill-red" style="display: none; margin-bottom: 0.85rem;"></div>
+          <button type="submit" class="btn btn-primary" style="width: 100%; margin-bottom: 0.75rem;">Sign In to Admin Console →</button>
+        </form>
+        <form id="admin-register-form" style="display:none;">
+          <div class="form-group" style="margin-bottom:0.75rem;">
+            <label class="form-label" for="admin-register-name">Full Name</label>
+            <input id="admin-register-name" type="text" class="form-input" placeholder="Enter your full name" autocomplete="name" required>
+          </div>
+          <div class="form-group" style="margin-bottom:0.75rem;">
+            <label class="form-label" for="admin-register-email">Email Address</label>
+            <input id="admin-register-email" type="email" class="form-input" placeholder="admin@example.com" autocomplete="email" required>
+          </div>
+          <div class="form-group" style="margin-bottom:0.75rem;">
+            <label class="form-label" for="admin-register-username">Admin Username</label>
+            <input id="admin-register-username" type="text" class="form-input" placeholder="Choose a username" minlength="3" maxlength="30" required>
+          </div>
+          <div class="form-group" style="margin-bottom:0.75rem;">
+            <label class="form-label" for="admin-register-password">Password</label>
+            <input id="admin-register-password" type="password" class="form-input" placeholder="At least 8 characters" minlength="8" autocomplete="new-password" required>
+          </div>
+          <div class="form-group" style="margin-bottom:0.9rem;">
+            <label class="form-label" for="admin-register-confirm">Confirm Password</label>
+            <input id="admin-register-confirm" type="password" class="form-input" placeholder="Re-enter your password" minlength="8" autocomplete="new-password" required>
+          </div>
+          <div id="admin-register-message" class="pill" style="display:none;margin-bottom:0.85rem;"></div>
+          <button type="submit" class="btn btn-primary" style="width:100%;margin-bottom:0.75rem;">Create Admin Account</button>
+          <div style="text-align:center;font-size:0.82rem;color:var(--text-muted);">Already have an account? <a href="#" id="admin-back-to-signin" style="color:var(--primary);font-weight:700;">Return to Sign In</a></div>
+        </form>
+        <div id="admin-demo-signin" style="text-align: center; border-top: 1px solid var(--border); padding-top: 0.85rem;">
+          <div style="font-size: 0.78rem; color: var(--text-muted); margin-bottom: 0.5rem;">
+            Evaluating for Hackathon Demo?
+          </div>
+          <button id="btn-demo-admin-signin" type="button" class="btn btn-charcoal btn-sm" style="width: 100%;">
+            ⚡ 1-Click Judge / Demo Admin Session
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Opt-Out Confirmation Modal -->
+  <div id="optout-modal" class="modal-overlay">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 style="font-size: 1.15rem; color: var(--danger);">🚫 Skip Meal &amp; Claim ₹30 Rebate</h3>
+        <button class="modal-close-btn" onclick="studentView.closeOptOutModal()">✕</button>
+      </div>
+      <div style="margin-bottom: 1rem;">
+        <div style="font-size: 0.84rem; color: var(--text-muted);">Confirming opt-out for:</div>
+        <div id="modal-optout-dish-name" style="font-size: 1.15rem; font-weight: 800; margin-top: 0.2rem;"></div>
+        <div id="modal-optout-meal-info" style="font-size: 0.82rem; color: var(--primary); font-weight: 700; margin-top: 0.1rem;"></div>
+      </div>
+      <div class="form-group" style="margin-bottom: 1rem;">
+        <label class="form-label">Reason for Skipping</label>
+        <select id="optout-reason-select" class="form-select">
+          <option value="Dining out with friends/family">Dining out with friends/family</option>
+          <option value="Late academic lab / project sprint">Late academic lab / project sprint</option>
+          <option value="Traveling home for the weekend">Traveling home for the weekend</option>
+          <option value="Fasting / Religious observance">Fasting / Religious observance</option>
+          <option value="Feeling unwell / Light medical diet">Feeling unwell / Light medical diet</option>
+          <option value="Personal preference / Not hungry">Personal preference / Not hungry</option>
+        </select>
+      </div>
+      <div style="background: var(--success-light); color: var(--success-dark); padding: 0.8rem; border-radius: var(--radius-md); font-size: 0.82rem; margin-bottom: 1.1rem;">
+        💰 <strong>Instant ₹30 Rebate:</strong> Credited to your MessMeter wallet while lowering kitchen ingredient prep weights.
+      </div>
+      <div style="display: flex; justify-content: flex-end; gap: 0.65rem;">
+        <button class="btn btn-ghost" onclick="studentView.closeOptOutModal()">Cancel</button>
+        <button id="btn-confirm-optout" class="btn btn-danger">Confirm Meal Skip (+₹30)</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Time Machine Modal -->
+  <div id="sim-time-modal" class="modal-overlay">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 style="font-size: 1.15rem;">⏱️ Time Machine: Cutoff Simulator</h3>
+        <button id="btn-close-sim-modal" class="modal-close-btn">✕</button>
+      </div>
+      <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 1rem;">
+        Test how the <strong>6-hour advance cutoff deadline</strong> locks and unlocks meal opt-outs dynamically.
+      </p>
+      <div style="display: grid; gap: 0.45rem; margin-bottom: 1rem;">
+        <button class="btn btn-outline btn-sm preset-time-btn" style="justify-content: flex-start;" data-day="Tuesday" data-time="12:00">
+          🟢 Tuesday 12:00 PM — Dinner Opt-Out Open (Before 13:30 cutoff)
+        </button>
+        <button class="btn btn-outline btn-sm preset-time-btn" style="justify-content: flex-start;" data-day="Tuesday" data-time="14:00">
+          🔒 Tuesday 2:00 PM — Dinner Cutoff LOCKED (Past 13:30 cutoff)
+        </button>
+        <button class="btn btn-outline btn-sm preset-time-btn" style="justify-content: flex-start;" data-day="Wednesday" data-time="06:00">
+          🟢 Wednesday 06:00 AM — Lunch Opt-Out Open (Before 06:30 cutoff)
+        </button>
+        <button class="btn btn-outline btn-sm preset-time-btn" style="justify-content: flex-start;" data-day="Wednesday" data-time="07:00">
+          🔒 Wednesday 07:00 AM — Lunch Cutoff LOCKED (Past 06:30 cutoff)
+        </button>
+      </div>
+      <form id="sim-time-form">
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; margin-bottom: 1rem;">
+          <div class="form-group">
+            <label class="form-label">Simulated Day</label>
+            <select id="sim-day-input" class="form-select">
+              <option value="Monday">Monday</option>
+              <option value="Tuesday">Tuesday</option>
+              <option value="Wednesday">Wednesday</option>
+              <option value="Thursday">Thursday</option>
+              <option value="Friday">Friday</option>
+              <option value="Saturday">Saturday</option>
+              <option value="Sunday">Sunday</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Simulated Time</label>
+            <input id="sim-time-input" type="time" class="form-input" required>
+          </div>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width: 100%;">Set Simulation Clock</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Demo Result Modal -->
+  <div id="demo-result-modal" class="modal-overlay">
+    <div class="modal-content" style="max-width: 600px;">
+      <div id="demo-modal-body"></div>
+    </div>
+  </div>
+
+  <!-- Admin Menu Editor Modal -->
+  <div id="menu-editor-modal" class="modal-overlay">
+    <div class="modal-content" style="max-width: 580px;">
+      <div class="modal-header">
+        <h3 id="menu-editor-title" style="font-size: 1.15rem;">🍽️ Add / Edit Meal Item</h3>
+        <button class="modal-close-btn" onclick="adminView.closeMenuModal()">✕</button>
+      </div>
+      <form id="menu-editor-form">
+        <input id="menu-edit-id" type="hidden">
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; margin-bottom: 0.75rem;">
+          <div class="form-group">
+            <label class="form-label">Day of Week</label>
+            <select id="menu-edit-day" class="form-select" required>
+              <option value="Monday">Monday</option>
+              <option value="Tuesday">Tuesday</option>
+              <option value="Wednesday">Wednesday</option>
+              <option value="Thursday">Thursday</option>
+              <option value="Friday">Friday</option>
+              <option value="Saturday">Saturday</option>
+              <option value="Sunday">Sunday</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Meal Shift</label>
+            <select id="menu-edit-shift" class="form-select" required>
+              <option value="breakfast">Breakfast</option>
+              <option value="lunch">Lunch</option>
+              <option value="snack">Evening Snack</option>
+              <option value="dinner">Dinner</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group" style="margin-bottom: 0.75rem;">
+          <label class="form-label">Main Dish Name</label>
+          <input id="menu-edit-dish" type="text" class="form-input" placeholder="e.g. Palak Paneer & Jeera Rice" required>
+        </div>
+        <div class="form-group" style="margin-bottom: 0.75rem;">
+          <label class="form-label">Description</label>
+          <textarea id="menu-edit-desc" class="feedback-textarea" style="min-height: 68px;" placeholder="Appetizing description of the meal..."></textarea>
+        </div>
+        <div class="form-group" style="margin-bottom: 0.75rem;">
+          <label class="form-label">Accompaniments (comma-separated)</label>
+          <input id="menu-edit-items" type="text" class="form-input" placeholder="Palak Paneer, Jeera Rice, Butter Roti, Boondi Raita">
+        </div>
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; margin-bottom: 0.75rem;">
+          <div class="form-group">
+            <label class="form-label">Dietary Tags (comma-separated)</label>
+            <input id="menu-edit-tags" type="text" class="form-input" value="Vegetarian, High Protein">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Calories (kcal)</label>
+            <input id="menu-edit-calories" type="number" min="50" class="form-input" value="650" required>
+          </div>
+        </div>
+        <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.75rem; margin-bottom: 1rem;">
+          <div class="form-group">
+            <label class="form-label">Rice (g/stu)</label>
+            <input id="menu-edit-rice" type="number" min="0" class="form-input" value="75">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Dal (g/stu)</label>
+            <input id="menu-edit-dal" type="number" min="0" class="form-input" value="40">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Veg (g/stu)</label>
+            <input id="menu-edit-veg" type="number" min="0" class="form-input" value="85">
+          </div>
+        </div>
+        <div style="display: flex; justify-content: flex-end; gap: 0.65rem;">
+          <button type="button" class="btn btn-ghost" onclick="adminView.closeMenuModal()">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Menu Item</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Admin Inventory Modal -->
+  <div id="inventory-editor-modal" class="modal-overlay">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 id="inv-editor-title" style="font-size: 1.15rem;">📦 Add / Update Ingredient</h3>
+        <button class="modal-close-btn" onclick="adminView.closeInventoryModal()">✕</button>
+      </div>
+      <form id="inventory-editor-form">
+        <input id="inv-edit-id" type="hidden">
+        <div class="form-group" style="margin-bottom: 0.75rem;">
+          <label class="form-label">Ingredient Name</label>
+          <input id="inv-edit-name" type="text" class="form-input" placeholder="e.g. Basmati Rice" required>
+        </div>
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; margin-bottom: 0.75rem;">
+          <div class="form-group">
+            <label class="form-label">Category</label>
+            <select id="inv-edit-category" class="form-select">
+              <option value="Grains & Cereals">Grains &amp; Cereals</option>
+              <option value="Pulses & Lentils">Pulses &amp; Lentils</option>
+              <option value="Produce">Produce</option>
+              <option value="Dairy">Dairy</option>
+              <option value="Oils & Fats">Oils &amp; Fats</option>
+              <option value="Spices">Spices</option>
+              <option value="Beverages">Beverages</option>
+              <option value="Pantry">Pantry</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Unit</label>
+            <select id="inv-edit-unit" class="form-select">
+              <option value="kg">kg</option>
+              <option value="L">L (Liters)</option>
+              <option value="pcs">pcs</option>
+            </select>
+          </div>
+        </div>
+        <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 0.75rem; margin-bottom: 0.75rem;">
+          <div class="form-group">
+            <label class="form-label">Current Qty</label>
+            <input id="inv-edit-qty" type="number" step="0.1" min="0" class="form-input" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Min Threshold</label>
+            <input id="inv-edit-threshold" type="number" step="0.1" min="0" class="form-input" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Cost / Unit (₹)</label>
+            <input id="inv-edit-cost" type="number" min="0" class="form-input" value="60">
+          </div>
+        </div>
+        <div class="form-group" style="margin-bottom: 1rem;">
+          <label class="form-label">Supplier</label>
+          <input id="inv-edit-supplier" type="text" class="form-input" placeholder="e.g. AgroFresh Wholesale">
+        </div>
+        <div style="display: flex; justify-content: flex-end; gap: 0.65rem;">
+          <button type="button" class="btn btn-ghost" onclick="adminView.closeInventoryModal()">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Ingredient</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Admin Complaint Resolution Modal -->
+  <div id="complaint-resolve-modal" class="modal-overlay">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 style="font-size: 1.15rem;">🛠️ Update Complaint Status</h3>
+        <button class="modal-close-btn" onclick="adminView.closeComplaintModal()">✕</button>
+      </div>
+      <div id="cmp-modal-summary" style="background: var(--bg-alt); padding: 0.85rem; border-radius: var(--radius-md); margin-bottom: 1rem; font-size: 0.86rem;"></div>
+      <form id="complaint-resolve-form">
+        <input id="cmp-resolve-id" type="hidden">
+        <div class="form-group" style="margin-bottom: 0.85rem;">
+          <label class="form-label">Status</label>
+          <select id="cmp-resolve-status" class="form-select" required>
+            <option value="Pending">Pending</option>
+            <option value="In Progress">In Progress</option>
+            <option value="Resolved">Resolved</option>
+            <option value="Dismissed">Dismissed</option>
+          </select>
+        </div>
+        <div class="form-group" style="margin-bottom: 1rem;">
+          <label class="form-label">Official Admin Resolution Notes</label>
+          <textarea id="cmp-resolve-notes" class="feedback-textarea" placeholder="Describe corrective action taken..." required></textarea>
+        </div>
+        <div style="display: flex; justify-content: flex-end; gap: 0.65rem;">
+          <button type="button" class="btn btn-ghost" onclick="adminView.closeComplaintModal()">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Resolution</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toast-container" class="toast-container"></div>
+
+  <!-- App Scripts -->
+  <script src="js/api.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/studentView.js"></script>
+  <script src="js/adminView.js"></script>
+  <script src="js/supervisorView.js"></script>
+  <script src="js/analyticsView.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
